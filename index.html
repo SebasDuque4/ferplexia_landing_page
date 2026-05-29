@@ -6,6 +6,9 @@
   <meta name="description" content="Ferplexia — Startup tecnológica especializada en el diseño y desarrollo de software del futuro." />
   <title>Ferplexia — Arquitectos del Software del Futuro</title>
 
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -19,10 +22,10 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --cyan:    #06b6d4;
-      --violet:  #7c3aed;
-      --emerald: #10b981;
-      --bg:      #050508;
+      --cyan:    #3b82f6;
+      --violet:  #1e40af;
+      --emerald: #e8d5b0;
+      --bg:      #030c1a;
     }
 
     html { scroll-behavior: smooth; }
@@ -52,21 +55,21 @@
     }
     .glass-card:hover {
       background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(6, 182, 212, 0.28);
+      border-color: rgba(59, 130, 246, 0.28);
       transform: translateY(-6px);
-      box-shadow: 0 28px 70px rgba(6, 182, 212, 0.1),
-                  0 0 0 1px rgba(6, 182, 212, 0.08);
+      box-shadow: 0 28px 70px rgba(59, 130, 246, 0.1),
+                  0 0 0 1px rgba(59, 130, 246, 0.08);
     }
 
     /* ─── Glow ─────────────────────────────────────────────────────────────── */
     .glow-btn {
-      box-shadow: 0 0 28px rgba(6, 182, 212, 0.28),
-                  0 0 60px rgba(124, 58, 237, 0.14);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.28),
+                  0 0 60px rgba(29, 78, 216, 0.14);
     }
 
     /* ─── Gradient text ────────────────────────────────────────────────────── */
     .grad-title {
-      background: linear-gradient(140deg, #ffffff 0%, #cbd5e1 30%, #06b6d4 65%, #7c3aed 100%);
+      background: linear-gradient(140deg, #ffffff 0%, #cbd5e1 30%, #3b82f6 65%, #1e40af 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -94,19 +97,19 @@
     .orb-a {
       width: 520px; height: 520px;
       top: -140px; right: -100px;
-      background: radial-gradient(circle, rgba(124,58,237,0.25) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(29,78,216,0.25) 0%, transparent 70%);
       animation: floatA 12s ease-in-out infinite;
     }
     .orb-b {
       width: 420px; height: 420px;
       bottom: 80px; left: -120px;
-      background: radial-gradient(circle, rgba(6,182,212,0.18) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
       animation: floatB 14s ease-in-out infinite;
     }
     .orb-c {
       width: 280px; height: 280px;
       top: 42%; left: 44%;
-      background: radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(232,213,176,0.12) 0%, transparent 70%);
       animation: floatA 18s ease-in-out infinite reverse;
     }
 
@@ -131,7 +134,7 @@
     /* ─── Scan line ─────────────────────────────────────────────────────────── */
     .scan-line {
       position: absolute; left: 0; width: 100%; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(6,182,212,0.4), transparent);
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
       animation: scanMove 6s linear infinite;
       pointer-events: none;
     }
@@ -140,31 +143,31 @@
     /* ─── CTA buttons ───────────────────────────────────────────────────────── */
     .btn-primary {
       position: relative; overflow: hidden;
-      background: linear-gradient(130deg, #0891b2 0%, #7c3aed 100%);
+      background: linear-gradient(130deg, #1e3a8a 0%, #2563eb 100%);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .btn-primary::after {
       content: '';
       position: absolute; inset: 0;
-      background: linear-gradient(130deg, #06b6d4 0%, #8b5cf6 100%);
+      background: linear-gradient(130deg, #3b82f6 0%, #2563eb 100%);
       opacity: 0;
       transition: opacity 0.3s ease;
     }
     .btn-primary:hover { transform: translateY(-2px); }
     .btn-primary:hover::after { opacity: 1; }
-    .btn-primary:hover { box-shadow: 0 0 40px rgba(6,182,212,0.38), 0 0 80px rgba(124,58,237,0.18); }
+    .btn-primary:hover { box-shadow: 0 0 40px rgba(59,130,246,0.38), 0 0 80px rgba(29,78,216,0.18); }
     .btn-primary span, .btn-primary svg { position: relative; z-index: 1; }
 
     .btn-outline {
-      border: 1px solid rgba(6,182,212,0.4);
-      color: #67e8f9;
+      border: 1px solid rgba(59,130,246,0.4);
+      color: #93c5fd;
       transition: background 0.3s ease, border-color 0.3s ease,
                   box-shadow 0.3s ease, transform 0.3s ease;
     }
     .btn-outline:hover {
-      background: rgba(6,182,212,0.1);
-      border-color: rgba(6,182,212,0.75);
-      box-shadow: 0 0 22px rgba(6,182,212,0.22);
+      background: rgba(59,130,246,0.1);
+      border-color: rgba(59,130,246,0.75);
+      box-shadow: 0 0 22px rgba(59,130,246,0.22);
       transform: translateY(-2px);
     }
 
@@ -172,7 +175,7 @@
     .navbar {
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      background: rgba(5,5,8,0.78);
+      background: rgba(3,12,26,0.78);
       border-bottom: 1px solid rgba(255,255,255,0.045);
     }
 
@@ -186,8 +189,8 @@
     /* ─── Gradient border card (product) ───────────────────────────────────── */
     .product-glow {
       box-shadow: 0 0 0 1px rgba(255,255,255,0.05),
-                  0 30px 80px rgba(6,182,212,0.1),
-                  0 0 60px rgba(124,58,237,0.07);
+                  0 30px 80px rgba(59,130,246,0.1),
+                  0 0 60px rgba(29,78,216,0.07);
     }
 
     /* ─── Dashboard bar chart ───────────────────────────────────────────────── */
@@ -207,17 +210,17 @@
       font-size: 0.68rem; font-weight: 500; padding: 3px 9px;
       border-radius: 5px; transition: all 0.2s ease; cursor: default;
     }
-    .tag-c  { background:rgba(6,182,212,0.1);  border:1px solid rgba(6,182,212,0.25);  color:#67e8f9; }
-    .tag-v  { background:rgba(124,58,237,0.1); border:1px solid rgba(124,58,237,0.25); color:#c4b5fd; }
-    .tag-e  { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); color:#6ee7b7; }
-    .tag-c:hover { background:rgba(6,182,212,0.2);  border-color:rgba(6,182,212,0.5);  }
-    .tag-v:hover { background:rgba(124,58,237,0.2); border-color:rgba(124,58,237,0.5); }
-    .tag-e:hover { background:rgba(16,185,129,0.2); border-color:rgba(16,185,129,0.5); }
+    .tag-c  { background:rgba(59,130,246,0.1);  border:1px solid rgba(59,130,246,0.25);  color:#93c5fd; }
+    .tag-v  { background:rgba(29,78,216,0.1); border:1px solid rgba(29,78,216,0.25); color:#bfdbfe; }
+    .tag-e  { background:rgba(232,213,176,0.1); border:1px solid rgba(232,213,176,0.25); color:#f0dfc0; }
+    .tag-c:hover { background:rgba(59,130,246,0.2);  border-color:rgba(59,130,246,0.5);  }
+    .tag-v:hover { background:rgba(29,78,216,0.2); border-color:rgba(29,78,216,0.5); }
+    .tag-e:hover { background:rgba(232,213,176,0.2); border-color:rgba(232,213,176,0.5); }
 
     /* ─── Avatar gradients ──────────────────────────────────────────────────── */
-    .av-1 { background: linear-gradient(135deg, #0891b2 0%, #7c3aed 100%); }
-    .av-2 { background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%); }
-    .av-3 { background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); }
+    .av-1 { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+    .av-2 { background: linear-gradient(135deg, #1e40af 0%, #e8d5b0 100%); }
+    .av-3 { background: linear-gradient(135deg, #e8d5b0 0%, #3b82f6 100%); }
 
     /* ─── Scroll reveal ─────────────────────────────────────────────────────── */
     .reveal {
@@ -239,11 +242,11 @@
     /* ─── Scrollbar ─────────────────────────────────────────────────────────── */
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: rgba(6,182,212,0.35); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.35); border-radius: 10px; }
   </style>
 </head>
 
-<body class="bg-[#050508] text-slate-200">
+<body class="bg-[#030c1a] text-slate-200">
 
   <!-- ══════════════════════════════════════════════════════
        NAVBAR
@@ -253,14 +256,14 @@
 
       <!-- Logo -->
       <a href="#" class="flex items-center gap-2.5 group">
-        <svg class="w-9 h-9 drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]
-                    group-hover:drop-shadow-[0_0_16px_rgba(6,182,212,0.75)]
+        <svg class="w-9 h-9 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]
+                    group-hover:drop-shadow-[0_0_16px_rgba(59,130,246,0.75)]
                     transition-[filter] duration-300"
              xmlns="http://www.w3.org/2000/svg" viewBox="0 0 141.732 141.732" aria-hidden="true">
           <defs>
             <linearGradient id="lgNav" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%"   stop-color="#06b6d4"/>
-              <stop offset="100%" stop-color="#7c3aed"/>
+              <stop offset="0%"   stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#1e40af"/>
             </linearGradient>
           </defs>
           <path fill="url(#lgNav)" d="M79.847,44.987c-6.385,9.585-10.9,16.439-11.755,17.985a3.917,3.917,0,0,1-1.248,1.414,4.395,4.395,0,0,1-2.517.663c-7.877-.008-15.753.012-23.63-.024-.955-.005-1.269.246-1.245,1.222.025,1.009-.32,2.031-.268,3.035.173,3.354-.143,6.718-.042,10.075.071,2.36.124,5.806,0,10.113L19.7,120.98c-.045-.521-.094-.823-.094-1.125q0-42.158.048-84.315a31.9,31.9,0,0,1,1.136-6.157A24.21,24.21,0,0,1,23.381,22.9a30.959,30.959,0,0,1,5.471-7.229A33.891,33.891,0,0,1,39.152,8.6,22.1,22.1,0,0,1,46.72,6.585c1.613-.1,3.226-.3,4.838-.3q24.981-.033,49.963-.016c.8,0,1.6-.032,2.4-.042.566-.007.909.07,1.056.284.234.34-.025.895-.121,1.1-.761,1.629-9.645,15.531-11.04,17.713a4.638,4.638,0,0,1-1.228,1.409,5.411,5.411,0,0,1-3.272.958c-13.75.047-27.5.021-41.251.03a8.626,8.626,0,0,0-6.455,2.761,7.488,7.488,0,0,0-2.128,5.165c-.01,2.737.024,5.475-.018,8.211-.012.8.246,1.016,1.028,1.013q15.117-.059,30.236-.061c2.736,0,5.472.029,8.209.05C79.129,44.86,79.319,44.91,79.847,44.987Z"/>
@@ -272,9 +275,9 @@
 
       <!-- Desktop links -->
       <div class="hidden md:flex items-center gap-8">
-        <a href="#producto" class="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors duration-200">Producto</a>
-        <a href="#equipo"   class="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors duration-200">Equipo</a>
-        <a href="#contacto" class="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors duration-200">Contacto</a>
+        <a href="#producto" class="text-slate-400 hover:text-blue-400 text-sm font-medium transition-colors duration-200">Producto</a>
+        <a href="#equipo"   class="text-slate-400 hover:text-blue-400 text-sm font-medium transition-colors duration-200">Equipo</a>
+        <a href="#contacto" class="text-slate-400 hover:text-blue-400 text-sm font-medium transition-colors duration-200">Contacto</a>
       </div>
 
       <!-- Nav CTA -->
@@ -311,10 +314,10 @@
     <div class="relative z-10 text-center px-5 max-w-5xl mx-auto pt-24">
 
       <!-- Status badge -->
-      <div class="inline-flex items-center gap-2.5 glass px-4 py-2 rounded-full mb-8 border border-cyan-500/15">
-        <div class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot text-emerald-400"></div>
+      <div class="inline-flex items-center gap-2.5 glass px-4 py-2 rounded-full mb-8 border border-blue-500/15">
+        <div class="w-2 h-2 rounded-full bg-[#e8d5b0] pulse-dot text-[#e8d5b0]"></div>
         <span class="text-xs font-medium text-slate-300 tracking-widest uppercase">
-          Startup Tecnológica · Medellín, Colombia
+          Startup Tecnológica · Marinilla, Colombia
         </span>
       </div>
 
@@ -370,7 +373,9 @@
         </div>
         <div class="hidden sm:block w-px h-8 bg-gradient-to-b from-transparent via-slate-600 to-transparent"></div>
         <div class="text-center">
-          <div class="text-3xl font-black text-white" style="font-family:'Space Grotesk',sans-serif;">2025</div>
+          <div class="text-3xl font-black text-white" style="font-family:'Space Grotesk',sans-serif;">2026
+            
+          </div>
           <div class="text-[10px] text-slate-500 uppercase tracking-[0.2em] mt-1">Fundada</div>
         </div>
       </div>
@@ -379,7 +384,7 @@
 
     <!-- Scroll hint -->
     <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-      <div class="w-px h-10 bg-gradient-to-b from-transparent to-cyan-500/50 animate-pulse"></div>
+      <div class="w-px h-10 bg-gradient-to-b from-transparent to-blue-500/50 animate-pulse"></div>
       <span class="text-[10px] text-slate-600 uppercase tracking-widest">Scroll</span>
     </div>
 
@@ -394,7 +399,7 @@
     <!-- Section ambient -->
     <div class="absolute inset-0 pointer-events-none"
          style="background: radial-gradient(ellipse 80% 60% at 50% 50%,
-                rgba(124,58,237,0.06) 0%, transparent 70%);">
+                rgba(29,78,216,0.06) 0%, transparent 70%);">
     </div>
 
     <div class="max-w-7xl mx-auto">
@@ -402,8 +407,8 @@
       <!-- Header -->
       <div class="text-center mb-16 reveal">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
-                    border border-violet-500/30 bg-violet-500/05 mb-5">
-          <span class="text-[11px] font-semibold text-violet-400 tracking-widest uppercase">
+                    border border-blue-500/30 bg-blue-500/05 mb-5">
+          <span class="text-[11px] font-semibold text-blue-400 tracking-widest uppercase">
             Producto Insignia · SaaS
           </span>
         </div>
@@ -425,9 +430,9 @@
 
           <!-- Feature 1 -->
           <div class="flex items-start gap-4">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20
+            <div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20
                         flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor"
+              <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor"
                    stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3
@@ -447,9 +452,9 @@
 
           <!-- Feature 2 -->
           <div class="flex items-start gap-4">
-            <div class="w-11 h-11 rounded-xl bg-violet-500/10 border border-violet-500/20
+            <div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20
                         flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor"
+              <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor"
                    stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0
@@ -468,9 +473,9 @@
 
           <!-- Feature 3 -->
           <div class="flex items-start gap-4">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20
+            <div class="w-11 h-11 rounded-xl bg-[#e8d5b0]/10 border border-[#e8d5b0]/20
                         flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor"
+              <svg class="w-5 h-5 text-[#e8d5b0]" fill="none" stroke="currentColor"
                    stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581
@@ -518,8 +523,8 @@
               <div class="flex-1 ml-3">
                 <div class="glass rounded-md px-3 py-1 text-[11px] text-slate-500
                             flex items-center gap-2">
-                  <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot
-                              text-emerald-400"></div>
+                  <div class="w-1.5 h-1.5 rounded-full bg-[#e8d5b0] pulse-dot
+                              text-[#e8d5b0]"></div>
                   app.rutaeducativa.co
                 </div>
               </div>
@@ -535,7 +540,7 @@
                   <div class="text-[10px] text-slate-500 mb-1">Estudiantes</div>
                   <div class="text-xl font-bold text-white"
                        style="font-family:'Space Grotesk',sans-serif;">1,248</div>
-                  <div class="text-[10px] text-emerald-400 flex items-center gap-0.5 mt-1">
+                  <div class="text-[10px] text-[#e8d5b0] flex items-center gap-0.5 mt-1">
                     <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd"
                         d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414
@@ -551,7 +556,7 @@
                   <div class="text-[10px] text-slate-500 mb-1">Cursos</div>
                   <div class="text-xl font-bold text-white"
                        style="font-family:'Space Grotesk',sans-serif;">84</div>
-                  <div class="text-[10px] text-cyan-400 flex items-center gap-0.5 mt-1">
+                  <div class="text-[10px] text-blue-400 flex items-center gap-0.5 mt-1">
                     <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd"
                         d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414
@@ -565,9 +570,9 @@
 
                 <div class="glass rounded-xl p-3">
                   <div class="text-[10px] text-slate-500 mb-1">Rendimiento</div>
-                  <div class="text-xl font-bold text-violet-400"
+                  <div class="text-xl font-bold text-blue-400"
                        style="font-family:'Space Grotesk',sans-serif;">94.2%</div>
-                  <div class="text-[10px] text-violet-400 flex items-center gap-0.5 mt-1">
+                  <div class="text-[10px] text-blue-400 flex items-center gap-0.5 mt-1">
                     <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd"
                         d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414
@@ -587,35 +592,35 @@
                   <span class="text-xs font-medium text-slate-300">Rendimiento Académico</span>
                   <div class="flex gap-1.5">
                     <span class="text-[10px] px-2 py-0.5 rounded-md
-                                 bg-cyan-500/20 text-cyan-400 font-medium">Semana</span>
+                                 bg-blue-500/20 text-blue-400 font-medium">Semana</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-md text-slate-500">Mes</span>
                   </div>
                 </div>
                 <div class="flex items-end gap-1.5 h-20">
                   <!-- Heights reflect varied performance data -->
-                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:45%; --d:0s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:68%; --d:.08s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-violet-600/90 to-violet-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:54%; --d:.16s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:86%; --d:.24s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-emerald-600/90 to-emerald-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-[#b89060]/90 to-[#e8d5b0]/40"
                        style="height:62%; --d:.32s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:91%; --d:.40s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-violet-600/90 to-violet-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:74%; --d:.48s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:58%; --d:.56s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-emerald-600/90 to-emerald-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-[#b89060]/90 to-[#e8d5b0]/40"
                        style="height:82%; --d:.64s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:97%; --d:.72s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-violet-600/90 to-violet-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:70%; --d:.80s;"></div>
-                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                  <div class="flex-1 bar bg-gradient-to-t from-blue-600/90 to-blue-400/40"
                        style="height:88%; --d:.88s;"></div>
                 </div>
               </div>
@@ -628,19 +633,19 @@
                   <div class="text-[10px] font-semibold text-slate-400 uppercase
                               tracking-wider mb-1">Actividad</div>
                   <div class="flex items-center gap-2">
-                    <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></div>
                     <span class="text-[11px] text-slate-400 truncate">Examen enviado · 3m</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-[#e8d5b0] flex-shrink-0"></div>
                     <span class="text-[11px] text-slate-400 truncate">14 tareas calificadas</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <div class="w-1.5 h-1.5 rounded-full bg-violet-400 flex-shrink-0"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></div>
                     <span class="text-[11px] text-slate-400 truncate">Reporte generado</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <div class="w-1.5 h-1.5 rounded-full bg-cyan-400/50 flex-shrink-0"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-blue-400/50 flex-shrink-0"></div>
                     <span class="text-[11px] text-slate-500 truncate">Nuevo módulo activo</span>
                   </div>
                 </div>
@@ -658,8 +663,8 @@
                               stroke-dashoffset="23"/>
                       <defs>
                         <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%"   stop-color="#06b6d4"/>
-                          <stop offset="100%" stop-color="#7c3aed"/>
+                          <stop offset="0%"   stop-color="#3b82f6"/>
+                          <stop offset="100%" stop-color="#1e40af"/>
                         </linearGradient>
                       </defs>
                     </svg>
@@ -691,7 +696,7 @@
     <!-- Ambient radial -->
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
                 w-[640px] h-[640px] rounded-full pointer-events-none"
-         style="background: radial-gradient(circle, rgba(124,58,237,0.055) 0%, transparent 70%);">
+         style="background: radial-gradient(circle, rgba(29,78,216,0.055) 0%, transparent 70%);">
     </div>
 
     <div class="max-w-6xl mx-auto">
@@ -699,8 +704,8 @@
       <!-- Header -->
       <div class="text-center mb-16 reveal">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
-                    border border-emerald-500/30 bg-emerald-500/5 mb-5">
-          <span class="text-[11px] font-semibold text-emerald-400 tracking-widest uppercase">
+                    border border-[#e8d5b0]/30 bg-[#e8d5b0]/5 mb-5">
+          <span class="text-[11px] font-semibold text-[#e8d5b0] tracking-widest uppercase">
             Liderazgo Fundador
           </span>
         </div>
@@ -725,25 +730,25 @@
             <div class="relative mb-4">
               <div class="w-20 h-20 rounded-2xl av-1 flex items-center justify-center
                           text-2xl font-black text-white
-                          shadow-[0_8px_32px_rgba(6,182,212,0.25)]">
+                          shadow-[0_8px_32px_rgba(59,130,246,0.25)]">
                 <!-- REPLACE with: <img src="photo-seb.jpg" class="w-20 h-20 rounded-2xl object-cover" alt="Sebastián Duque" /> -->
                 SD
               </div>
               <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full
-                          bg-[#050508] flex items-center justify-center">
-                <div class="w-3 h-3 rounded-full bg-cyan-400 pulse-dot text-cyan-400"></div>
+                          bg-[#030c1a] flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-blue-400 pulse-dot text-blue-400"></div>
               </div>
             </div>
             <!-- REPLACE with actual name -->
             <h3 class="text-white font-bold text-lg"
                 style="font-family:'Space Grotesk',sans-serif;">Juan David Ceballos</h3>
-            <div class="w-8 h-0.5 bg-gradient-to-r from-cyan-400 to-violet-500
+            <div class="w-8 h-0.5 bg-gradient-to-r from-blue-400 to-blue-500
                         rounded-full mt-2"></div>
           </div>
 
           <!-- Role -->
           <div class="text-center mb-4">
-            <span class="text-[11px] font-bold tracking-widest uppercase text-cyan-400">
+            <span class="text-[11px] font-bold tracking-widest uppercase text-blue-400">
               Dirección de Tecnología y Producto
             </span>
             <p class="text-slate-500 text-xs mt-1">Chief Technology Officer</p>
@@ -773,25 +778,25 @@
             <div class="relative mb-4">
               <div class="w-20 h-20 rounded-2xl av-2 flex items-center justify-center
                           text-2xl font-black text-white
-                          shadow-[0_8px_32px_rgba(124,58,237,0.25)]">
+                          shadow-[0_8px_32px_rgba(29,78,216,0.25)]">
                 <!-- REPLACE: <img src="photo-ceo.jpg" ... /> -->
                 JP
               </div>
               <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full
-                          bg-[#050508] flex items-center justify-center">
-                <div class="w-3 h-3 rounded-full bg-violet-400 pulse-dot text-violet-400"></div>
+                          bg-[#030c1a] flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-blue-400 pulse-dot text-blue-400"></div>
               </div>
             </div>
             <h3 class="text-white font-bold text-lg"
                 style="font-family:'Space Grotesk',sans-serif;">
               <!-- REPLACE with actual name -->
 Sebastian Duque Zapata            </h3>
-            <div class="w-8 h-0.5 bg-gradient-to-r from-violet-400 to-emerald-500
+            <div class="w-8 h-0.5 bg-gradient-to-r from-blue-400 to-emerald-500
                         rounded-full mt-2"></div>
           </div>
 
           <div class="text-center mb-4">
-            <span class="text-[11px] font-bold tracking-widest uppercase text-violet-400">
+            <span class="text-[11px] font-bold tracking-widest uppercase text-blue-400">
               Dirección Ejecutiva y Comercial
             </span>
             <p class="text-slate-500 text-xs mt-1">Chief Executive Officer</p>
@@ -820,25 +825,25 @@ Sebastian Duque Zapata            </h3>
             <div class="relative mb-4">
               <div class="w-20 h-20 rounded-2xl av-3 flex items-center justify-center
                           text-2xl font-black text-white
-                          shadow-[0_8px_32px_rgba(16,185,129,0.25)]">
+                          shadow-[0_8px_32px_rgba(232,213,176,0.25)]">
                 <!-- REPLACE: <img src="photo-coo.jpg" ... /> -->
                 ML
               </div>
               <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full
-                          bg-[#050508] flex items-center justify-center">
-                <div class="w-3 h-3 rounded-full bg-emerald-400 pulse-dot text-emerald-400"></div>
+                          bg-[#030c1a] flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-[#e8d5b0] pulse-dot text-[#e8d5b0]"></div>
               </div>
             </div>
             <h3 class="text-white font-bold text-lg"
                 style="font-family:'Space Grotesk',sans-serif;">
               <!-- REPLACE with actual name -->
 Juan José Alvarez            </h3>
-            <div class="w-8 h-0.5 bg-gradient-to-r from-emerald-400 to-cyan-500
+            <div class="w-8 h-0.5 bg-gradient-to-r from-[#e8d5b0] to-blue-500
                         rounded-full mt-2"></div>
           </div>
 
           <div class="text-center mb-4">
-            <span class="text-[11px] font-bold tracking-widest uppercase text-emerald-400">
+            <span class="text-[11px] font-bold tracking-widest uppercase text-[#e8d5b0]">
               Dirección de Operaciones
             </span>
             <p class="text-slate-500 text-xs mt-1">Chief Operations Officer</p>
@@ -874,12 +879,12 @@ Juan José Alvarez            </h3>
         <!-- Brand -->
         <div class="flex flex-col items-center md:items-start gap-2.5">
           <div class="flex items-center gap-2.5">
-            <svg class="w-9 h-9 drop-shadow-[0_0_8px_rgba(6,182,212,0.4)]"
+            <svg class="w-9 h-9 drop-shadow-[0_0_8px_rgba(59,130,246,0.4)]"
                  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 141.732 141.732" aria-hidden="true">
               <defs>
                 <linearGradient id="lgFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%"   stop-color="#06b6d4"/>
-                  <stop offset="100%" stop-color="#7c3aed"/>
+                  <stop offset="0%"   stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#1e40af"/>
                 </linearGradient>
               </defs>
               <path fill="url(#lgFooter)" d="M79.847,44.987c-6.385,9.585-10.9,16.439-11.755,17.985a3.917,3.917,0,0,1-1.248,1.414,4.395,4.395,0,0,1-2.517.663c-7.877-.008-15.753.012-23.63-.024-.955-.005-1.269.246-1.245,1.222.025,1.009-.32,2.031-.268,3.035.173,3.354-.143,6.718-.042,10.075.071,2.36.124,5.806,0,10.113L19.7,120.98c-.045-.521-.094-.823-.094-1.125q0-42.158.048-84.315a31.9,31.9,0,0,1,1.136-6.157A24.21,24.21,0,0,1,23.381,22.9a30.959,30.959,0,0,1,5.471-7.229A33.891,33.891,0,0,1,39.152,8.6,22.1,22.1,0,0,1,46.72,6.585c1.613-.1,3.226-.3,4.838-.3q24.981-.033,49.963-.016c.8,0,1.6-.032,2.4-.042.566-.007.909.07,1.056.284.234.34-.025.895-.121,1.1-.761,1.629-9.645,15.531-11.04,17.713a4.638,4.638,0,0,1-1.228,1.409,5.411,5.411,0,0,1-3.272.958c-13.75.047-27.5.021-41.251.03a8.626,8.626,0,0,0-6.455,2.761,7.488,7.488,0,0,0-2.128,5.165c-.01,2.737.024,5.475-.018,8.211-.012.8.246,1.016,1.028,1.013q15.117-.059,30.236-.061c2.736,0,5.472.029,8.209.05C79.129,44.86,79.319,44.91,79.847,44.987Z"/>
@@ -900,7 +905,7 @@ Juan José Alvarez            </h3>
             Términos
           </a>
           <a href="mailto:hola@ferplexia.com"
-             class="text-slate-500 hover:text-cyan-400 text-sm transition-colors duration-200">
+             class="text-slate-500 hover:text-blue-400 text-sm transition-colors duration-200">
             hola@ferplexia.com
           </a>
         </nav>
@@ -911,8 +916,8 @@ Juan José Alvarez            </h3>
           <!-- LinkedIn -->
           <a href="#" aria-label="LinkedIn"
              class="w-9 h-9 glass rounded-lg flex items-center justify-center
-                    text-slate-400 hover:text-cyan-400 border border-white/5
-                    hover:border-cyan-500/30 transition-all duration-200 hover:-translate-y-1">
+                    text-slate-400 hover:text-blue-400 border border-white/5
+                    hover:border-blue-500/30 transition-all duration-200 hover:-translate-y-1">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037
                        -1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046
@@ -928,8 +933,8 @@ Juan José Alvarez            </h3>
           <!-- GitHub -->
           <a href="#" aria-label="GitHub"
              class="w-9 h-9 glass rounded-lg flex items-center justify-center
-                    text-slate-400 hover:text-violet-400 border border-white/5
-                    hover:border-violet-500/30 transition-all duration-200 hover:-translate-y-1">
+                    text-slate-400 hover:text-blue-400 border border-white/5
+                    hover:border-blue-500/30 transition-all duration-200 hover:-translate-y-1">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385
                        .6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04
@@ -1014,9 +1019,9 @@ Juan José Alvarez            </h3>
 
     /* ── Generate CSS particles in hero ────────────────────────────────── */
     const particleColors = [
-      'rgba(6,182,212,0.65)',
-      'rgba(124,58,237,0.55)',
-      'rgba(16,185,129,0.45)',
+      'rgba(59,130,246,0.65)',
+      'rgba(29,78,216,0.55)',
+      'rgba(232,213,176,0.45)',
     ];
     const container = document.getElementById('particles');
     const count = window.innerWidth < 640 ? 35 : 65;
@@ -1049,7 +1054,7 @@ Juan José Alvarez            </h3>
             const id = entry.target.getAttribute('id');
             navLinks.forEach(link => {
               const active = link.getAttribute('href') === `#${id}`;
-              link.classList.toggle('text-cyan-400', active);
+              link.classList.toggle('text-blue-400', active);
               link.classList.toggle('text-slate-400', !active);
             });
           }

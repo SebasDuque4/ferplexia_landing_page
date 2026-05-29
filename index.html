@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ferplexia — Startup tecnológica especializada en el diseño y desarrollo de software del futuro." />
+  <title>Ferplexia — Arquitectos del Software del Futuro</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter + Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cyan:    #06b6d4;
+      --violet:  #7c3aed;
+      --emerald: #10b981;
+      --bg:      #050508;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* ─── Glassmorphism ────────────────────────────────────────────────────── */
+    .glass {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 0.4s ease, border-color 0.4s ease,
+                  transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(6, 182, 212, 0.28);
+      transform: translateY(-6px);
+      box-shadow: 0 28px 70px rgba(6, 182, 212, 0.1),
+                  0 0 0 1px rgba(6, 182, 212, 0.08);
+    }
+
+    /* ─── Glow ─────────────────────────────────────────────────────────────── */
+    .glow-btn {
+      box-shadow: 0 0 28px rgba(6, 182, 212, 0.28),
+                  0 0 60px rgba(124, 58, 237, 0.14);
+    }
+
+    /* ─── Gradient text ────────────────────────────────────────────────────── */
+    .grad-title {
+      background: linear-gradient(140deg, #ffffff 0%, #cbd5e1 30%, #06b6d4 65%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grad-accent {
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grad-emerald {
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Animated orbs ────────────────────────────────────────────────────── */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .orb-a {
+      width: 520px; height: 520px;
+      top: -140px; right: -100px;
+      background: radial-gradient(circle, rgba(124,58,237,0.25) 0%, transparent 70%);
+      animation: floatA 12s ease-in-out infinite;
+    }
+    .orb-b {
+      width: 420px; height: 420px;
+      bottom: 80px; left: -120px;
+      background: radial-gradient(circle, rgba(6,182,212,0.18) 0%, transparent 70%);
+      animation: floatB 14s ease-in-out infinite;
+    }
+    .orb-c {
+      width: 280px; height: 280px;
+      top: 42%; left: 44%;
+      background: radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%);
+      animation: floatA 18s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatA {
+      0%,100% { transform: translate(0,0) scale(1); }
+      40%     { transform: translate(40px,-40px) scale(1.06); }
+      70%     { transform: translate(-25px,25px) scale(0.94); }
+    }
+    @keyframes floatB {
+      0%,100% { transform: translate(0,0) scale(1); }
+      40%     { transform: translate(-35px,35px) scale(0.95); }
+      70%     { transform: translate(25px,-20px) scale(1.05); }
+    }
+
+    /* ─── Grid dot pattern ─────────────────────────────────────────────────── */
+    .grid-dots {
+      background-image:
+        radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* ─── Scan line ─────────────────────────────────────────────────────────── */
+    .scan-line {
+      position: absolute; left: 0; width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(6,182,212,0.4), transparent);
+      animation: scanMove 6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes scanMove { from { top: 0%; } to { top: 100%; } }
+
+    /* ─── CTA buttons ───────────────────────────────────────────────────────── */
+    .btn-primary {
+      position: relative; overflow: hidden;
+      background: linear-gradient(130deg, #0891b2 0%, #7c3aed 100%);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(130deg, #06b6d4 0%, #8b5cf6 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary:hover { box-shadow: 0 0 40px rgba(6,182,212,0.38), 0 0 80px rgba(124,58,237,0.18); }
+    .btn-primary span, .btn-primary svg { position: relative; z-index: 1; }
+
+    .btn-outline {
+      border: 1px solid rgba(6,182,212,0.4);
+      color: #67e8f9;
+      transition: background 0.3s ease, border-color 0.3s ease,
+                  box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(6,182,212,0.1);
+      border-color: rgba(6,182,212,0.75);
+      box-shadow: 0 0 22px rgba(6,182,212,0.22);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Navbar ────────────────────────────────────────────────────────────── */
+    .navbar {
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      background: rgba(5,5,8,0.78);
+      border-bottom: 1px solid rgba(255,255,255,0.045);
+    }
+
+    /* ─── Pulse dot ─────────────────────────────────────────────────────────── */
+    .pulse-dot { animation: pulseDot 2.2s ease-in-out infinite; }
+    @keyframes pulseDot {
+      0%,100% { opacity:1; box-shadow: 0 0 5px currentColor; }
+      50%     { opacity:0.45; box-shadow: 0 0 12px currentColor, 0 0 24px currentColor; }
+    }
+
+    /* ─── Gradient border card (product) ───────────────────────────────────── */
+    .product-glow {
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.05),
+                  0 30px 80px rgba(6,182,212,0.1),
+                  0 0 60px rgba(124,58,237,0.07);
+    }
+
+    /* ─── Dashboard bar chart ───────────────────────────────────────────────── */
+    .bar {
+      border-radius: 3px 3px 0 0;
+      transform-origin: bottom;
+      animation: barGrow 1.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+      animation-delay: var(--d, 0s);
+      transform: scaleY(0);
+    }
+    @keyframes barGrow {
+      to { transform: scaleY(1); }
+    }
+
+    /* ─── Tech tags ─────────────────────────────────────────────────────────── */
+    .tag {
+      font-size: 0.68rem; font-weight: 500; padding: 3px 9px;
+      border-radius: 5px; transition: all 0.2s ease; cursor: default;
+    }
+    .tag-c  { background:rgba(6,182,212,0.1);  border:1px solid rgba(6,182,212,0.25);  color:#67e8f9; }
+    .tag-v  { background:rgba(124,58,237,0.1); border:1px solid rgba(124,58,237,0.25); color:#c4b5fd; }
+    .tag-e  { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); color:#6ee7b7; }
+    .tag-c:hover { background:rgba(6,182,212,0.2);  border-color:rgba(6,182,212,0.5);  }
+    .tag-v:hover { background:rgba(124,58,237,0.2); border-color:rgba(124,58,237,0.5); }
+    .tag-e:hover { background:rgba(16,185,129,0.2); border-color:rgba(16,185,129,0.5); }
+
+    /* ─── Avatar gradients ──────────────────────────────────────────────────── */
+    .av-1 { background: linear-gradient(135deg, #0891b2 0%, #7c3aed 100%); }
+    .av-2 { background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%); }
+    .av-3 { background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); }
+
+    /* ─── Scroll reveal ─────────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Particles ─────────────────────────────────────────────────────────── */
+    .particle {
+      position: absolute; border-radius: 50%;
+      animation: twinkle var(--dur) ease-in-out infinite var(--del);
+    }
+    @keyframes twinkle {
+      0%,100% { opacity:0.1; transform:scale(1); }
+      50%     { opacity:0.75; transform:scale(1.6); }
+    }
+
+    /* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(6,182,212,0.35); border-radius: 10px; }
+  </style>
+</head>
+
+<body class="bg-[#050508] text-slate-200">
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════════════ -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-violet-600
+                    flex items-center justify-center
+                    shadow-[0_0_16px_rgba(6,182,212,0.4)]
+                    group-hover:shadow-[0_0_24px_rgba(6,182,212,0.6)]
+                    transition-shadow duration-300">
+          <span class="text-white font-black text-sm" style="font-family:'Space Grotesk',sans-serif;">F</span>
+        </div>
+        <span class="font-semibold text-white text-lg tracking-tight"
+              style="font-family:'Space Grotesk',sans-serif;">Ferplexia</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#producto" class="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors duration-200">Producto</a>
+        <a href="#equipo"   class="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors duration-200">Equipo</a>
+        <a href="#contacto" class="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors duration-200">Contacto</a>
+      </div>
+
+      <!-- Nav CTA -->
+      <a href="#producto"
+         class="btn-primary inline-flex items-center gap-1.5 text-white text-sm font-semibold
+                px-5 py-2.5 rounded-xl">
+        <span>Comenzar</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════════════════════ -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden grid-dots">
+
+    <!-- Ambient orbs -->
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+
+    <!-- Particles injected by JS -->
+    <div id="particles" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+    <!-- Scan line -->
+    <div class="scan-line" aria-hidden="true"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-5 max-w-5xl mx-auto pt-24">
+
+      <!-- Status badge -->
+      <div class="inline-flex items-center gap-2.5 glass px-4 py-2 rounded-full mb-8 border border-cyan-500/15">
+        <div class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot text-emerald-400"></div>
+        <span class="text-xs font-medium text-slate-300 tracking-widest uppercase">
+          Startup Tecnológica · Medellín, Colombia
+        </span>
+      </div>
+
+      <!-- H1 headline -->
+      <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-[88px] font-black leading-[1.04]
+                 tracking-tight mb-6 select-none"
+          style="font-family:'Space Grotesk',sans-serif;">
+        <span class="grad-title block">Arquitectos del</span>
+        <span class="grad-title block">Software del Futuro</span>
+      </h1>
+
+      <!-- Sub-headline -->
+      <p class="text-base sm:text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10
+                leading-relaxed font-light">
+        Diseñamos ecosistemas digitales de próxima generación que redefinen industrias.
+        <span class="text-slate-300 font-medium">Ferplexia</span> transforma la
+        complejidad en soluciones elegantes, escalables y duraderas.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="#producto"
+           class="btn-primary inline-flex items-center gap-2.5 text-white font-semibold
+                  px-8 py-4 rounded-xl text-base w-full sm:w-auto justify-center glow-btn">
+          <span>Explorar Ecosistema</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+        <a href="#equipo"
+           class="btn-outline inline-flex items-center gap-2.5 font-semibold
+                  px-8 py-4 rounded-xl text-base w-full sm:w-auto justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857
+                 M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857
+                 m0 0a5.002 5.002 0 019.288 0"/>
+          </svg>
+          <span>Conocer el Equipo</span>
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12">
+        <div class="text-center">
+          <div class="text-3xl font-black text-white" style="font-family:'Space Grotesk',sans-serif;">01</div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-[0.2em] mt-1">Producto Activo</div>
+        </div>
+        <div class="hidden sm:block w-px h-8 bg-gradient-to-b from-transparent via-slate-600 to-transparent"></div>
+        <div class="text-center">
+          <div class="text-3xl font-black grad-accent" style="font-family:'Space Grotesk',sans-serif;">∞</div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-[0.2em] mt-1">Posibilidades</div>
+        </div>
+        <div class="hidden sm:block w-px h-8 bg-gradient-to-b from-transparent via-slate-600 to-transparent"></div>
+        <div class="text-center">
+          <div class="text-3xl font-black text-white" style="font-family:'Space Grotesk',sans-serif;">2025</div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-[0.2em] mt-1">Fundada</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <div class="w-px h-10 bg-gradient-to-b from-transparent to-cyan-500/50 animate-pulse"></div>
+      <span class="text-[10px] text-slate-600 uppercase tracking-widest">Scroll</span>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       PRODUCT SECTION — RUTA EDUCATIVA
+  ══════════════════════════════════════════════════════ -->
+  <section id="producto" class="py-24 sm:py-32 px-5 sm:px-8 relative overflow-hidden">
+
+    <!-- Section ambient -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: radial-gradient(ellipse 80% 60% at 50% 50%,
+                rgba(124,58,237,0.06) 0%, transparent 70%);">
+    </div>
+
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
+                    border border-violet-500/30 bg-violet-500/05 mb-5">
+          <span class="text-[11px] font-semibold text-violet-400 tracking-widest uppercase">
+            Producto Insignia · SaaS
+          </span>
+        </div>
+        <h2 class="text-4xl sm:text-5xl font-black text-white mb-4"
+            style="font-family:'Space Grotesk',sans-serif;">
+          Ruta <span class="grad-accent">Educativa</span>
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+          La plataforma de gestión académica más avanzada de Latinoamérica.
+          Inteligente, evolutiva y construida para el futuro de la educación.
+        </p>
+      </div>
+
+      <!-- Two-column grid -->
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Left: features + CTA -->
+        <div class="space-y-8 reveal">
+
+          <!-- Feature 1 -->
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20
+                        flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor"
+                   stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3
+                     m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547
+                     A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531
+                     c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold mb-1.5">Gestión Académica Inteligente</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Centraliza cursos, docentes, estudiantes y recursos en un sistema adaptativo
+                que aprende del flujo institucional y optimiza automáticamente.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-violet-500/10 border border-violet-500/20
+                        flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor"
+                   stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0
+                     V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0
+                     V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold mb-1.5">Analytics en Tiempo Real</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Dashboards dinámicos con visualización de rendimiento, asistencia y
+                progresión de aprendizaje por estudiante, grupo e institución.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20
+                        flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor"
+                   stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581
+                     m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold mb-1.5">Arquitectura Evolutiva</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Estructura modular cloud-native que escala con tu institución.
+                Actualizaciones continuas sin interrupciones ni migraciones complejas.
+              </p>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="pt-2">
+            <a href="#"
+               class="btn-primary inline-flex items-center gap-3 text-white font-bold
+                      px-8 py-4 rounded-xl text-base group">
+              <span>Ir a Ruta Educativa</span>
+              <svg class="w-5 h-5 transition-transform duration-300
+                          group-hover:translate-x-1 group-hover:-translate-y-1"
+                   fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M7 17L17 7M17 7H7M17 7v10"/>
+              </svg>
+            </a>
+            <p class="text-slate-600 text-xs mt-3 ml-1">
+              Versión Beta en desarrollo · Lanzamiento próximamente
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Right: Dashboard mockup -->
+        <div class="reveal" style="transition-delay: 0.15s;">
+          <div class="glass rounded-2xl overflow-hidden product-glow">
+
+            <!-- Browser chrome bar -->
+            <div class="flex items-center gap-1.5 px-4 py-3 border-b border-white/5">
+              <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-400/60"></div>
+              <div class="w-3 h-3 rounded-full bg-emerald-500/60"></div>
+              <div class="flex-1 ml-3">
+                <div class="glass rounded-md px-3 py-1 text-[11px] text-slate-500
+                            flex items-center gap-2">
+                  <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot
+                              text-emerald-400"></div>
+                  app.rutaeducativa.co
+                </div>
+              </div>
+            </div>
+
+            <!-- Dashboard body -->
+            <div class="p-4 space-y-3">
+
+              <!-- KPI cards -->
+              <div class="grid grid-cols-3 gap-2.5">
+
+                <div class="glass rounded-xl p-3">
+                  <div class="text-[10px] text-slate-500 mb-1">Estudiantes</div>
+                  <div class="text-xl font-bold text-white"
+                       style="font-family:'Space Grotesk',sans-serif;">1,248</div>
+                  <div class="text-[10px] text-emerald-400 flex items-center gap-0.5 mt-1">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd"
+                        d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414
+                           l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293
+                           a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586
+                           14.586 7H12z" clip-rule="evenodd"/>
+                    </svg>
+                    +12.5%
+                  </div>
+                </div>
+
+                <div class="glass rounded-xl p-3">
+                  <div class="text-[10px] text-slate-500 mb-1">Cursos</div>
+                  <div class="text-xl font-bold text-white"
+                       style="font-family:'Space Grotesk',sans-serif;">84</div>
+                  <div class="text-[10px] text-cyan-400 flex items-center gap-0.5 mt-1">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd"
+                        d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414
+                           l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293
+                           a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586
+                           14.586 7H12z" clip-rule="evenodd"/>
+                    </svg>
+                    +8.3%
+                  </div>
+                </div>
+
+                <div class="glass rounded-xl p-3">
+                  <div class="text-[10px] text-slate-500 mb-1">Rendimiento</div>
+                  <div class="text-xl font-bold text-violet-400"
+                       style="font-family:'Space Grotesk',sans-serif;">94.2%</div>
+                  <div class="text-[10px] text-violet-400 flex items-center gap-0.5 mt-1">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd"
+                        d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414
+                           l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293
+                           a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586
+                           14.586 7H12z" clip-rule="evenodd"/>
+                    </svg>
+                    +2.1%
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Bar chart -->
+              <div class="glass rounded-xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-medium text-slate-300">Rendimiento Académico</span>
+                  <div class="flex gap-1.5">
+                    <span class="text-[10px] px-2 py-0.5 rounded-md
+                                 bg-cyan-500/20 text-cyan-400 font-medium">Semana</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-md text-slate-500">Mes</span>
+                  </div>
+                </div>
+                <div class="flex items-end gap-1.5 h-20">
+                  <!-- Heights reflect varied performance data -->
+                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                       style="height:45%; --d:0s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                       style="height:68%; --d:.08s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-violet-600/90 to-violet-400/40"
+                       style="height:54%; --d:.16s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                       style="height:86%; --d:.24s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-emerald-600/90 to-emerald-400/40"
+                       style="height:62%; --d:.32s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                       style="height:91%; --d:.40s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-violet-600/90 to-violet-400/40"
+                       style="height:74%; --d:.48s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                       style="height:58%; --d:.56s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-emerald-600/90 to-emerald-400/40"
+                       style="height:82%; --d:.64s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                       style="height:97%; --d:.72s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-violet-600/90 to-violet-400/40"
+                       style="height:70%; --d:.80s;"></div>
+                  <div class="flex-1 bar bg-gradient-to-t from-cyan-600/90 to-cyan-400/40"
+                       style="height:88%; --d:.88s;"></div>
+                </div>
+              </div>
+
+              <!-- Bottom row: activity + donut -->
+              <div class="grid grid-cols-2 gap-2.5">
+
+                <!-- Activity feed -->
+                <div class="glass rounded-xl p-3 space-y-2.5">
+                  <div class="text-[10px] font-semibold text-slate-400 uppercase
+                              tracking-wider mb-1">Actividad</div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></div>
+                    <span class="text-[11px] text-slate-400 truncate">Examen enviado · 3m</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0"></div>
+                    <span class="text-[11px] text-slate-400 truncate">14 tareas calificadas</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-violet-400 flex-shrink-0"></div>
+                    <span class="text-[11px] text-slate-400 truncate">Reporte generado</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-cyan-400/50 flex-shrink-0"></div>
+                    <span class="text-[11px] text-slate-500 truncate">Nuevo módulo activo</span>
+                  </div>
+                </div>
+
+                <!-- Donut progress -->
+                <div class="glass rounded-xl p-3 flex flex-col items-center justify-center">
+                  <div class="relative w-16 h-16">
+                    <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                      <circle cx="32" cy="32" r="26" fill="none"
+                              stroke="rgba(255,255,255,0.05)" stroke-width="6"/>
+                      <circle cx="32" cy="32" r="26" fill="none"
+                              stroke="url(#donutGrad)" stroke-width="6"
+                              stroke-linecap="round"
+                              stroke-dasharray="163"
+                              stroke-dashoffset="23"/>
+                      <defs>
+                        <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%"   stop-color="#06b6d4"/>
+                          <stop offset="100%" stop-color="#7c3aed"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="text-sm font-bold text-white"
+                            style="font-family:'Space Grotesk',sans-serif;">86%</span>
+                    </div>
+                  </div>
+                  <div class="text-[10px] text-slate-500 mt-2 text-center">
+                    Programa Completado
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       TEAM SECTION
+  ══════════════════════════════════════════════════════ -->
+  <section id="equipo" class="py-24 sm:py-32 px-5 sm:px-8 relative overflow-hidden">
+
+    <!-- Ambient radial -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                w-[640px] h-[640px] rounded-full pointer-events-none"
+         style="background: radial-gradient(circle, rgba(124,58,237,0.055) 0%, transparent 70%);">
+    </div>
+
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
+                    border border-emerald-500/30 bg-emerald-500/5 mb-5">
+          <span class="text-[11px] font-semibold text-emerald-400 tracking-widest uppercase">
+            Liderazgo Fundador
+          </span>
+        </div>
+        <h2 class="text-4xl sm:text-5xl font-black text-white mb-4"
+            style="font-family:'Space Grotesk',sans-serif;">
+          El <span class="grad-accent">Equipo</span> Ferplexia
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+          Tres mentes con una visión compartida: construir el software que
+          transformará el futuro de Latinoamérica.
+        </p>
+      </div>
+
+      <!-- Grid 3 columns -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- ── Card 1: CTO ───────────────────────────────────────────────── -->
+        <!-- CUSTOMIZE: Replace initials with <img> tag for real photo -->
+        <article class="glass-card rounded-2xl p-7 reveal flex flex-col">
+          <!-- Avatar + Name -->
+          <div class="flex flex-col items-center text-center mb-5">
+            <div class="relative mb-4">
+              <div class="w-20 h-20 rounded-2xl av-1 flex items-center justify-center
+                          text-2xl font-black text-white
+                          shadow-[0_8px_32px_rgba(6,182,212,0.25)]">
+                <!-- REPLACE with: <img src="photo-seb.jpg" class="w-20 h-20 rounded-2xl object-cover" alt="Sebastián Duque" /> -->
+                SD
+              </div>
+              <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full
+                          bg-[#050508] flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-cyan-400 pulse-dot text-cyan-400"></div>
+              </div>
+            </div>
+            <!-- REPLACE with actual name -->
+            <h3 class="text-white font-bold text-lg"
+                style="font-family:'Space Grotesk',sans-serif;">Juan David Ceballos</h3>
+            <div class="w-8 h-0.5 bg-gradient-to-r from-cyan-400 to-violet-500
+                        rounded-full mt-2"></div>
+          </div>
+
+          <!-- Role -->
+          <div class="text-center mb-4">
+            <span class="text-[11px] font-bold tracking-widest uppercase text-cyan-400">
+              Dirección de Tecnología y Producto
+            </span>
+            <p class="text-slate-500 text-xs mt-1">Chief Technology Officer</p>
+          </div>
+
+          <!-- Bio -->
+          <p class="text-slate-400 text-sm text-center leading-relaxed mb-5 flex-1">
+            Arquitecto principal de los sistemas Ferplexia. Lidera la visión técnica,
+            la experiencia de producto y la innovación con precisión ingenieril.
+          </p>
+
+          <!-- Tags -->
+          <div class="flex flex-wrap justify-center gap-1.5">
+            <span class="tag tag-c">Next.js</span>
+            <span class="tag tag-c">Laravel</span>
+            <span class="tag tag-v">TypeScript</span>
+            <span class="tag tag-c">UI/UX</span>
+            <span class="tag tag-c">Cloud Arch.</span>
+          </div>
+        </article>
+
+        <!-- ── Card 2: CEO ───────────────────────────────────────────────── -->
+        <!-- CUSTOMIZE: Replace initials, name, bio, and tags -->
+        <article class="glass-card rounded-2xl p-7 reveal flex flex-col"
+                 style="transition-delay:0.1s;">
+          <div class="flex flex-col items-center text-center mb-5">
+            <div class="relative mb-4">
+              <div class="w-20 h-20 rounded-2xl av-2 flex items-center justify-center
+                          text-2xl font-black text-white
+                          shadow-[0_8px_32px_rgba(124,58,237,0.25)]">
+                <!-- REPLACE: <img src="photo-ceo.jpg" ... /> -->
+                JP
+              </div>
+              <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full
+                          bg-[#050508] flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-violet-400 pulse-dot text-violet-400"></div>
+              </div>
+            </div>
+            <h3 class="text-white font-bold text-lg"
+                style="font-family:'Space Grotesk',sans-serif;">
+              <!-- REPLACE with actual name -->
+Sebastian Duque Zapata            </h3>
+            <div class="w-8 h-0.5 bg-gradient-to-r from-violet-400 to-emerald-500
+                        rounded-full mt-2"></div>
+          </div>
+
+          <div class="text-center mb-4">
+            <span class="text-[11px] font-bold tracking-widest uppercase text-violet-400">
+              Dirección Ejecutiva y Comercial
+            </span>
+            <p class="text-slate-500 text-xs mt-1">Chief Executive Officer</p>
+          </div>
+
+          <p class="text-slate-400 text-sm text-center leading-relaxed mb-5 flex-1">
+            Visionario estratégico y motor comercial de Ferplexia. Lidera la dirección
+            de negocio, alianzas clave y la expansión en mercados EdTech.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-1.5">
+            <span class="tag tag-v">B2B Sales</span>
+            <span class="tag tag-v">Fundraising</span>
+            <span class="tag tag-v">Estrategia</span>
+            <span class="tag tag-e">EdTech</span>
+            <span class="tag tag-c">Growth</span>
+          </div>
+        </article>
+
+        <!-- ── Card 3: COO ───────────────────────────────────────────────── -->
+        <!-- CUSTOMIZE: Replace initials, name, bio, and tags -->
+        <article class="glass-card rounded-2xl p-7 reveal flex flex-col
+                        sm:col-span-2 lg:col-span-1"
+                 style="transition-delay:0.2s;">
+          <div class="flex flex-col items-center text-center mb-5">
+            <div class="relative mb-4">
+              <div class="w-20 h-20 rounded-2xl av-3 flex items-center justify-center
+                          text-2xl font-black text-white
+                          shadow-[0_8px_32px_rgba(16,185,129,0.25)]">
+                <!-- REPLACE: <img src="photo-coo.jpg" ... /> -->
+                ML
+              </div>
+              <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full
+                          bg-[#050508] flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-emerald-400 pulse-dot text-emerald-400"></div>
+              </div>
+            </div>
+            <h3 class="text-white font-bold text-lg"
+                style="font-family:'Space Grotesk',sans-serif;">
+              <!-- REPLACE with actual name -->
+Juan José Alvarez            </h3>
+            <div class="w-8 h-0.5 bg-gradient-to-r from-emerald-400 to-cyan-500
+                        rounded-full mt-2"></div>
+          </div>
+
+          <div class="text-center mb-4">
+            <span class="text-[11px] font-bold tracking-widest uppercase text-emerald-400">
+              Dirección de Operaciones
+            </span>
+            <p class="text-slate-500 text-xs mt-1">Chief Operations Officer</p>
+          </div>
+
+          <p class="text-slate-400 text-sm text-center leading-relaxed mb-5 flex-1">
+            Arquitecta de procesos y excelencia operacional. Garantiza la entrega de valor
+            con metodologías ágiles de alto rendimiento y gestión customer-centric.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-1.5">
+            <span class="tag tag-e">Scrum / Agile</span>
+            <span class="tag tag-e">Ops Strategy</span>
+            <span class="tag tag-c">Project Mgmt</span>
+            <span class="tag tag-e">Customer Success</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════ -->
+  <footer id="contacto" class="border-t border-white/5 py-12 sm:py-14 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Top row -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
+
+        <!-- Brand -->
+        <div class="flex flex-col items-center md:items-start gap-2.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-violet-600
+                        flex items-center justify-center">
+              <span class="text-white font-black text-sm"
+                    style="font-family:'Space Grotesk',sans-serif;">F</span>
+            </div>
+            <span class="font-semibold text-white text-lg"
+                  style="font-family:'Space Grotesk',sans-serif;">Ferplexia</span>
+          </div>
+          <p class="text-slate-500 text-sm">Arquitectos del Software del Futuro</p>
+        </div>
+
+        <!-- Nav links -->
+        <nav class="flex items-center gap-6" aria-label="Footer navigation">
+          <a href="#" class="text-slate-500 hover:text-slate-300 text-sm transition-colors duration-200">
+            Privacidad
+          </a>
+          <a href="#" class="text-slate-500 hover:text-slate-300 text-sm transition-colors duration-200">
+            Términos
+          </a>
+          <a href="mailto:hola@ferplexia.com"
+             class="text-slate-500 hover:text-cyan-400 text-sm transition-colors duration-200">
+            hola@ferplexia.com
+          </a>
+        </nav>
+
+        <!-- Social icons -->
+        <div class="flex items-center gap-3">
+
+          <!-- LinkedIn -->
+          <a href="#" aria-label="LinkedIn"
+             class="w-9 h-9 glass rounded-lg flex items-center justify-center
+                    text-slate-400 hover:text-cyan-400 border border-white/5
+                    hover:border-cyan-500/30 transition-all duration-200 hover:-translate-y-1">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037
+                       -1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046
+                       c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z
+                       M5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063
+                       1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065z
+                       M7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729
+                       v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271
+                       V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+
+          <!-- GitHub -->
+          <a href="#" aria-label="GitHub"
+             class="w-9 h-9 glass rounded-lg flex items-center justify-center
+                    text-slate-400 hover:text-violet-400 border border-white/5
+                    hover:border-violet-500/30 transition-all duration-200 hover:-translate-y-1">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385
+                       .6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04
+                       -3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7
+                       c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236
+                       1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605
+                       -2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22
+                       -.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23
+                       .96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405
+                       2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176
+                       .765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92
+                       .42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286
+                       0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297
+                       c0-6.627-5.373-12-12-12"/>
+            </svg>
+          </a>
+
+          <!-- X / Twitter -->
+          <a href="#" aria-label="X (Twitter)"
+             class="w-9 h-9 glass rounded-lg flex items-center justify-center
+                    text-slate-400 hover:text-white border border-white/5
+                    hover:border-white/20 transition-all duration-200 hover:-translate-y-1">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231
+                       -5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="#" aria-label="Instagram"
+             class="w-9 h-9 glass rounded-lg flex items-center justify-center
+                    text-slate-400 hover:text-pink-400 border border-white/5
+                    hover:border-pink-500/30 transition-all duration-200 hover:-translate-y-1">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919
+                       .058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849
+                       -.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07
+                       -3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92
+                       -.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849
+                       .149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z
+                       M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052
+                       .014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948
+                       .2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24
+                       c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98
+                       .059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947
+                       -.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0z
+                       m0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324z
+                       M12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881
+                       1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Divider + copyright -->
+      <div class="border-t border-white/5 pt-7 text-center">
+        <p class="text-slate-600 text-sm">
+          © 2025 <span class="text-slate-500">Ferplexia S.A.S.</span> — Todos los derechos reservados.
+          Diseñado y construido con precisión en
+          <span class="text-slate-500">Medellín, Colombia</span>.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════════════════ -->
+  <script>
+    /* ── Scroll-reveal observer ─────────────────────────────────────────── */
+    const revealObserver = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+
+    /* ── Generate CSS particles in hero ────────────────────────────────── */
+    const particleColors = [
+      'rgba(6,182,212,0.65)',
+      'rgba(124,58,237,0.55)',
+      'rgba(16,185,129,0.45)',
+    ];
+    const container = document.getElementById('particles');
+    const count = window.innerWidth < 640 ? 35 : 65;
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      const size = 1 + Math.random() * 2.5;
+      el.className = 'particle';
+      el.style.cssText = [
+        `left:${(Math.random() * 100).toFixed(1)}%`,
+        `top:${(Math.random() * 100).toFixed(1)}%`,
+        `width:${size.toFixed(1)}px`,
+        `height:${size.toFixed(1)}px`,
+        `background:${particleColors[Math.floor(Math.random() * particleColors.length)]}`,
+        `--dur:${(2.5 + Math.random() * 4).toFixed(1)}s`,
+        `--del:${(Math.random() * -5).toFixed(1)}s`,
+      ].join(';');
+      container.appendChild(el);
+    }
+
+
+    /* ── Smooth active-section highlight in navbar ──────────────────────── */
+    const sections  = document.querySelectorAll('section[id], footer[id]');
+    const navLinks  = document.querySelectorAll('nav a[href^="#"]');
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              const active = link.getAttribute('href') === `#${id}`;
+              link.classList.toggle('text-cyan-400', active);
+              link.classList.toggle('text-slate-400', !active);
+            });
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px' }
+    );
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+
+</body>
+</html>
